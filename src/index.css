@@ -2,6 +2,18 @@
 
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Nevera";
+  src: url("/fonts/nevera/Nevera-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.navbar-brand {
+  font-family: "Nevera", sans-serif;
+}
+
 :root {
   --desktop-bg: transparent;
   --desktop-wallpaper: none;
@@ -179,6 +191,15 @@ body {
 
   #welcome {
     @apply text-gray-200 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none w-full max-w-5xl px-4 sm:px-6;
+
+    @media (max-width: 639px) {
+      > p,
+      > h1 {
+        width: fit-content;
+        max-width: 100%;
+        color: #ffffff;
+      }
+    }
 
     .small-screen {
       @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-10;

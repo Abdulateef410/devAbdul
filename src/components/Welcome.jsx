@@ -10,7 +10,8 @@ const FONT_WEIGHTS = {
 const setupTextHover = (container, type) => {
     if (!container) return () => {};
     const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
-    if (!canHover) return () => {};
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!canHover || prefersReducedMotion) return () => {};
 
     const letters = container.querySelectorAll("span");
     const { min, max, default: base } = FONT_WEIGHTS[type];
@@ -94,14 +95,14 @@ return (
     <p ref={subtitleRef} className="text-center">
         {renderText(
             "Hi there, I'm devAbdul! Welcome to my",
-            "text-base sm:text-xl md:text-2xl lg:text-3xl font-georama",
+            "text-[clamp(1.125rem,4.5vw,1.25rem)] sm:text-xl md:text-2xl lg:text-3xl font-georama",
             100,
         )}
         </p>
     <h1 ref={titleRef} className="mt-3 sm:mt-7 text-center">
         {renderText(
             "portfolio",
-            "text-5xl sm:text-7xl md:text-8xl lg:text-9xl italic font-georama",
+            "text-[clamp(3.5rem,16vw,4.5rem)] sm:text-7xl md:text-8xl lg:text-9xl italic font-georama",
         )}
     </h1>
 

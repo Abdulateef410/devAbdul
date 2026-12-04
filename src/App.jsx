@@ -225,7 +225,7 @@ const App = () => {
           draggable={false}
         />
       </div>
-      <Navbar onOpenAbout={() => openExplorerAt("about")} />
+      <Navbar />
       <Welcome />
       <Dock onOpenSection={openExplorerAt} isExplorerOpen={isExplorerActive} />
       <div
