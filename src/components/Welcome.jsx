@@ -92,17 +92,22 @@ const Welcome = () => {
 
 return (
 <section id="welcome">
+    <img
+        src="/images/dev-abdul-enhanced.png"
+        alt="Portrait of Dev Abdul"
+        className="welcome-portrait"
+    />
     <p ref={subtitleRef} className="text-center">
         {renderText(
-            "Hi there, I'm devAbdul! Welcome to my",
-            "text-[clamp(1.125rem,4.5vw,1.25rem)] sm:text-xl md:text-2xl lg:text-3xl font-georama",
+            "Hi there, I'm Dev Abdul, a Software Engineer. Welcome to my",
+            "text-[clamp(1.25rem,4.5vw,1.4rem)] sm:text-xl md:text-2xl lg:text-3xl font-georama",
             100,
         )}
         </p>
     <h1 ref={titleRef} className="mt-3 sm:mt-7 text-center">
         {renderText(
             "portfolio",
-            "text-[clamp(3.5rem,16vw,4.5rem)] sm:text-7xl md:text-8xl lg:text-9xl italic font-georama",
+            "text-[clamp(3.75rem,17vw,4.75rem)] sm:text-7xl md:text-8xl lg:text-9xl italic font-georama",
         )}
     </h1>
 
